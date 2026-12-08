@@ -30,6 +30,7 @@ button:not(:disabled):hover i,
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     button:not(:disabled),
     .btn:not(.disabled) {
         transition: none;
