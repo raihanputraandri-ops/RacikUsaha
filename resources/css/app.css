@@ -1,0 +1,49 @@
+button:not(.favorite-btn):not(:disabled),
+.btn:not(.disabled) {
+    transition: transform 200ms ease, filter 200ms ease;
+}
+
+button:not(.favorite-btn):not(:disabled):hover,
+.btn:not(.disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+}
+
+button:not(.favorite-btn):not(:disabled):active,
+.btn:not(.disabled):active {
+    transform: translateY(0) scale(.97);
+}
+
+button:not(:disabled):hover i,
+.btn:not(.disabled):hover i {
+    animation: button-icon-fly 600ms ease-in-out infinite alternate;
+}
+
+@keyframes button-icon-fly {
+    from {
+        transform: translateY(.1em);
+    }
+
+    to {
+        transform: translateY(-.1em);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button:not(:disabled),
+    .btn:not(.disabled) {
+        transition: none;
+    }
+
+    button:not(:disabled):hover,
+    .btn:not(.disabled):hover,
+    button:not(:disabled):active,
+    .btn:not(.disabled):active {
+        transform: none;
+    }
+
+    button:not(:disabled):hover i,
+    .btn:not(.disabled):hover i {
+        animation: none;
+    }
+}
