@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-bs-theme="dark" data-vibe="sunset" class="{{ request()->routeIs('recipes.index') ? 'recipe-index-page recipe-brand-page' : (request()->routeIs('recipes.show') ? 'recipe-show-page recipe-brand-page' : '') }}">
+<html lang="id" data-bs-theme="dark" data-vibe="sunset" class="{{ request()->routeIs('recipes.index') ? 'recipe-index-page recipe-brand-page' : (request()->routeIs('recipes.show') ? 'recipe-show-page recipe-brand-page' : (request()->routeIs('register') ? 'recipe-brand-page' : '')) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -773,7 +773,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="{{ request()->routeIs('login') ? 'auth-page' : '' }} {{ request()->routeIs('recipes.index') ? 'recipe-index-page recipe-brand-page' : (request()->routeIs('recipes.show') ? 'recipe-show-page recipe-brand-page' : '') }}">
+<body class="{{ request()->routeIs('login') ? 'auth-page' : '' }} {{ request()->routeIs('recipes.index') ? 'recipe-index-page recipe-brand-page' : (request()->routeIs('recipes.show') ? 'recipe-show-page recipe-brand-page' : (request()->routeIs('register') ? 'recipe-brand-page' : '')) }}">
     <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
 
     <!-- Hyper-Depth Multi-Layered Cosmic Background -->

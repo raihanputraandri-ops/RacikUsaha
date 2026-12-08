@@ -9,8 +9,7 @@
         border-radius: var(--radius-xl);
         overflow: hidden;
         border: 1px solid var(--glass-border);
-        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
-        backdrop-filter: blur(22px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
     }
 
     .register-intro {
@@ -20,10 +19,7 @@
         position: relative;
         isolation: isolate;
         overflow: hidden;
-        background:
-            radial-gradient(ellipse at 85% 15%, rgba(52, 140, 111, .18), transparent 50%),
-            radial-gradient(ellipse at 18% 85%, rgba(255, 153, 113, .10), transparent 45%),
-            linear-gradient(135deg, #123e35, #16483b);
+        background: #163f36;
     }
 
     .register-intro h1 {
@@ -59,26 +55,25 @@
         color: rgba(255, 255, 255, .82);
     }
 
-    .register-points i { color: var(--accent-green); font-size: 1.15rem; }
+    .register-points i { color: #34d399; font-size: 1.15rem; }
 
     .register-form {
         padding: clamp(30px, 5vw, 60px);
-        background: rgba(14, 18, 34, .82);
-        backdrop-filter: blur(24px);
+        background: #1e2030;
     }
 
     .register-form .form-control {
         border-color: var(--glass-border);
         border-radius: 12px;
         min-height: 49px;
-        background: rgba(255, 255, 255, .06);
+        background: #252738;
         color: var(--text-primary);
     }
 
     .register-form .form-control:focus {
         border-color: var(--accent-orange);
         box-shadow: 0 0 0 .2rem var(--accent-orange-glow);
-        background: rgba(255, 255, 255, .09);
+        background: #252738;
         color: var(--text-primary);
     }
 
@@ -154,7 +149,7 @@
             <button class="btn btn-brand w-100 mt-4 py-2" type="submit">Buat akun <i class="bi bi-arrow-right ms-1"></i></button>
         </form>
 
-        <p class="text-center small mt-4 mb-0" style="color: var(--text-secondary)">Sudah punya akun? <a style="color: #ff9a52; font-weight: 600" href="{{ route('login') }}">Masuk di sini</a></p>
+        <p class="text-center small mt-4 mb-0" style="color: var(--text-secondary)">Sudah punya akun? <a style="color: #ff9a68; font-weight: 600" href="{{ route('login') }}">Masuk di sini</a></p>
     </section>
 </div>
 @endsection
