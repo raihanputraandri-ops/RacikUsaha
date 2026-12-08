@@ -21,9 +21,9 @@
         isolation: isolate;
         overflow: hidden;
         background:
-            radial-gradient(ellipse at 85% 15%, rgba(255, 122, 61, .22), transparent 50%),
-            radial-gradient(ellipse at 18% 85%, rgba(167, 139, 250, .18), transparent 45%),
-            linear-gradient(135deg, rgba(16, 22, 42, 0.92), rgba(10, 14, 28, 0.94));
+            radial-gradient(ellipse at 85% 15%, rgba(52, 140, 111, .18), transparent 50%),
+            radial-gradient(ellipse at 18% 85%, rgba(255, 153, 113, .10), transparent 45%),
+            linear-gradient(135deg, #123e35, #16483b);
     }
 
     .register-intro h1 {
