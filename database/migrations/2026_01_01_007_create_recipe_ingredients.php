@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up():void {Schema::create('recipe_ingredients',function(Blueprint $t){$t->id(); $t->foreignId('recipe_id')->constrained()->cascadeOnDelete(); $t->foreignId('ingredient_id')->constrained()->restrictOnDelete(); $t->decimal('quantity',12,3); $t->string('unit',30); $t->decimal('cost_at_time',14,2); $t->decimal('subtotal_cost',14,2); $t->timestamps(); $t->unique(['recipe_id','ingredient_id']);});} public function down():void{Schema::dropIfExists('recipe_ingredients');} };
