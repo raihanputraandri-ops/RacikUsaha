@@ -334,6 +334,11 @@
             z-index: 1030;
         }
 
+        .ai-fab,
+        #advisorOffcanvas {
+            display: none !important;
+        }
+
         .navbar-brand {
             color: #fff !important;
             font-family: 'Inter', sans-serif;
@@ -685,11 +690,26 @@
         ::selection { background: var(--accent-orange); color: #fff; }
 
         /* ── NAVBAR SEARCH ── */
+        .navbar-brand {
+            margin-right: 16px;
+        }
+
+        .navbar-actions {
+            min-width: 0;
+            margin-left: auto;
+            gap: 10px !important;
+        }
+
         .navbar-search {
             display: flex;
             align-items: center;
-            gap: 6px;
-            margin-left: auto;
+            gap: 8px;
+            margin-left: 4px;
+            margin-right: 2px;
+            padding: 4px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.035);
         }
 
         .navbar-search .form-control,
@@ -707,13 +727,30 @@
         .navbar-search .form-select { width: 135px; }
         .navbar-search .btn { height: 38px; padding: 6px 13px; border-radius: 10px; font-size: .82rem; white-space: nowrap; }
 
+        .navbar-profile-name {
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 12px;
+            border-left: 1px solid rgba(255, 255, 255, 0.10);
+            border-right: 1px solid rgba(255, 255, 255, 0.10);
+        }
+
+        @media (min-width: 768px) {
+            .navbar-actions {
+                flex-wrap: nowrap !important;
+            }
+        }
+
         @media (max-width: 767px) {
             .hero { padding: 34px 20px; border-radius: var(--radius-lg); }
             .hero h1 { font-size: 2.35rem; }
             .navbar .container { flex-wrap: wrap; gap: 10px; }
+            .navbar-actions { width: 100%; justify-content: flex-start !important; flex-wrap: wrap; }
             .navbar-search { order: 3; width: 100%; margin: 4px 0 0; }
             .navbar-search .form-control, .navbar-search .form-select { flex: 1; width: auto; }
             .navbar-search .btn { flex: 0 0 auto; }
+            .navbar-profile-name { border: 0; padding: 0; }
             .toast-stack { right: 14px; left: 14px; bottom: 14px; }
         }
 
@@ -796,7 +833,7 @@
                 <span>RACIKUSAHA</span>
             </a>
 
-            <div class="d-flex gap-2 align-items-center flex-wrap justify-content-end">
+            <div class="d-flex gap-2 align-items-center flex-wrap justify-content-end navbar-actions">
                 <!-- Live Atmosphere Theme Switcher -->
                 <div class="vibe-switcher" title="Ganti Atmosfer Tema">
                     <button type="button" class="vibe-dot" data-set-vibe="sunset" aria-label="Tema Cosmic Ember"></button>
@@ -830,7 +867,7 @@
                     @elseif(auth()->user()->hasRole('umkm'))
                         <a class="btn btn-sm btn-soft rounded-pill px-3 text-nowrap" href="{{ route('umkm.recipes.create') }}"><i class="bi bi-plus-lg me-1"></i>Bagikan Resep</a>
                     @endif
-                    <span class="text-white small d-none d-lg-inline" style="opacity:.8">Hai, {{ auth()->user()->name }}</span>
+                    <span class="text-white small d-none d-lg-inline navbar-profile-name" style="opacity:.8">Hai, {{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}" class="m-0">
                         @csrf
                         <button class="btn btn-sm btn-soft rounded-pill px-3">Keluar</button>
